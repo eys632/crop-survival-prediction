@@ -1,0 +1,15 @@
+{
+  "data_source": "https://www.kaggle.com/datasets/sumeetsawant/av-jantahack-machine-learning-in-agriculture",
+  "files": [
+    {
+      "name": "train.csv",
+      "size_bytes": 2997136,
+      "sha256": "d78051a4c363774229b9db6d1ebbe89c6bcb17652328890c6542e320c3e4def4"
+    },
+    {
+      "name": "test.csv",
+      "size_bytes": 1881912,
+      "sha256": "d35f1e28f3fad3a39aefc28db91b5833ca42f33c85202feea2879f1e32565b81"
+    }
+  ]
+}

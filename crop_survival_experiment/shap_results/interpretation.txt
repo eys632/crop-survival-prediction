@@ -1,0 +1,5 @@
+Explained class: 1 = Damage: other causes
+Positive SHAP increases this class's model raw score relative to the baseline.
+This is not a causal effect or a change in survival probability in percentage points.
+One-hot features are shown individually; this is not the paper's original plot.
+Only validation observations were explained; final holdout was not used.

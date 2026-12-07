@@ -1,0 +1,235 @@
+{
+  "config": {
+    "data_dir": "data",
+    "output_dir": "results",
+    "target_mode": "threeclass",
+    "seed": 42,
+    "models": [
+      "rf",
+      "xgb",
+      "lgbm"
+    ],
+    "include_rnn": true,
+    "epochs": 50,
+    "batch_size": 64,
+    "rnn_units": 32,
+    "threads": 2
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "tensorflow-cpu": "2.21.0"
+  },
+  "audit": {
+    "train_shape": [
+      88858,
+      10
+    ],
+    "missing_values": {
+      "ID": 0,
+      "Estimated_Insects_Count": 0,
+      "Crop_Type": 0,
+      "Soil_Type": 0,
+      "Pesticide_Use_Category": 0,
+      "Number_Doses_Week": 0,
+      "Number_Weeks_Used": 9000,
+      "Number_Weeks_Quit": 0,
+      "Season": 0,
+      "Crop_Damage": 0
+    },
+    "original_target_counts": {
+      "0": 74238,
+      "1": 12307,
+      "2": 2313
+    },
+    "analysis_target_counts": {
+      "0": 74238,
+      "1": 12307,
+      "2": 2313
+    },
+    "duplicate_rows_excluding_ID": 1243,
+    "duplicate_feature_rows": 3010,
+    "feature_groups_with_conflicting_original_labels": 1708,
+    "duplicates_policy": "Retained: equal measured features do not establish repeated subjects; no farm/time identifier is available for group validation.",
+    "public_test_shape": [
+      59310,
+      9
+    ],
+    "public_test_has_target": false,
+    "public_test_missing_values": {
+      "ID": 0,
+      "Estimated_Insects_Count": 0,
+      "Crop_Type": 0,
+      "Soil_Type": 0,
+      "Pesticide_Use_Category": 0,
+      "Number_Doses_Week": 0,
+      "Number_Weeks_Used": 5893,
+      "Number_Weeks_Quit": 0,
+      "Season": 0
+    },
+    "split_counts": {
+      "holdout": {
+        "0": 14848,
+        "1": 2461,
+        "2": 463
+      },
+      "train": {
+        "0": 44542,
+        "1": 7384,
+        "2": 1388
+      },
+      "validation": {
+        "0": 14848,
+        "1": 2462,
+        "2": 462
+      }
+    }
+  },
+  "class_names": {
+    "0": "Alive",
+    "1": "Damage: other causes",
+    "2": "Damage: pesticides"
+  },
+  "selection_metric": "validation macro-F1",
+  "selected_model": "LightGBM",
+  "preprocessing": "train-only median -> StandardScaler; mode -> dense one-hot; ID excluded",
+  "feature_names": [
+    "numeric__Estimated_Insects_Count",
+    "numeric__Number_Doses_Week",
+    "numeric__Number_Weeks_Used",
+    "numeric__Number_Weeks_Quit",
+    "categorical__Crop_Type_0",
+    "categorical__Crop_Type_1",
+    "categorical__Soil_Type_0",
+    "categorical__Soil_Type_1",
+    "categorical__Pesticide_Use_Category_1",
+    "categorical__Pesticide_Use_Category_2",
+    "categorical__Pesticide_Use_Category_3",
+    "categorical__Season_1",
+    "categorical__Season_2",
+    "categorical__Season_3"
+  ],
+  "tree_parameters": {
+    "Dummy": {
+      "constant": null,
+      "random_state": null,
+      "strategy": "most_frequent"
+    },
+    "RandomForest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 10,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 100,
+      "n_jobs": 2,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "XGBoost": {
+      "objective": "multi:softprob",
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": null,
+      "device": null,
+      "early_stopping_rounds": null,
+      "enable_categorical": true,
+      "eval_metric": "mlogloss",
+      "feature_types": null,
+      "feature_weights": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.1,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 6,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": NaN,
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 100,
+      "n_jobs": 2,
+      "num_parallel_tree": null,
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": null,
+      "tree_method": "hist",
+      "validate_parameters": null,
+      "verbosity": null,
+      "num_class": 3
+    },
+    "LightGBM": {
+      "boosting_type": "gbdt",
+      "class_weight": null,
+      "colsample_bytree": 1.0,
+      "importance_type": "split",
+      "learning_rate": 0.1,
+      "max_depth": 6,
+      "min_child_samples": 20,
+      "min_child_weight": 0.001,
+      "min_split_gain": 0.0,
+      "n_estimators": 100,
+      "n_jobs": 2,
+      "num_leaves": 31,
+      "objective": "multiclass",
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 0.0,
+      "subsample": 1.0,
+      "subsample_for_bin": 200000,
+      "subsample_freq": 0,
+      "verbosity": -1,
+      "deterministic": true,
+      "force_col_wise": true,
+      "num_class": 3
+    }
+  },
+  "rnn_parameters": {
+    "layers": 1,
+    "units": 32,
+    "timesteps": 1,
+    "dropout": 0.3,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "epochs": 50,
+    "batch_size": 64,
+    "selection": "fixed final epoch; no early stopping"
+  },
+  "assumptions_and_limits": [
+    "Not an exact replication: original split, missing-value policy, handling of class 2 and RNN architecture are underreported.",
+    "60/20/20 stratified random split with fixed seed is an implementation choice.",
+    "Three original outcome classes are retained by default; binary mode explicitly merges 1 and 2.",
+    "32 recurrent units and a single recurrent layer are implementation choices.",
+    "One timestep does not test temporal dependence; rows are not connected as a time series.",
+    "No oversampling, class weights, hyperparameter search or holdout-based tuning.",
+    "The best model is chosen by validation macro-F1 before holdout comparison.",
+    "Public test.csv has no known labels and is not used for evaluation or fitting.",
+    "Random row splitting does not establish generalization to unseen farms, regions or future seasons.",
+    "Identical feature rows can occur naturally; subject duplication cannot be assessed without farm/time IDs."
+  ]
+}
